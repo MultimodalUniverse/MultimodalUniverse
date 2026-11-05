@@ -6,7 +6,9 @@ We recommend reading the [design documentation](https://github.com/MultiModalUni
 
 And please take a moment to read this doc **before submitting a pull request**.
 
-For datasets writing HATS collections, reuse the shared ingestion API described in [shared HATS ingestion](docs/hats_integration.md). The guide covers prepared-input requirements, metadata preservation, missing products, examples, resume, and cleanup responsibilities. Keep scientific preparation, selections, and dataset-specific checks in the dataset builder.
+For datasets writing HATS collections, follow [Building a HATS collection](docs/hats_integration.md) for installation, input preparation, build examples, resume, cleanup, and inspection. Consult the [HATS integration reference](docs/hats_integration_reference.md) for complete requirements, guarantees, limitations, and design rationale. Keep scientific preparation, selections, and dataset-specific checks in the dataset builder.
+
+Consult [Define column expressions and row filters](docs/expressions_and_filters.md) for filtering objects, and [Inspect a HATS dataset](docs/hats_inspection.md) for the available catalog analyses. Dataset scripts and notebooks can compose these functions and decide how to display or save results.
 
 # Where do I go from here?
 

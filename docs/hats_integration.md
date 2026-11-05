@@ -124,4 +124,4 @@ For an overridden workspace parent, pass the same `ingest_scratch_parent` to cle
 
 ## Inspect the completed catalog
 
-Use the read-only functions in [HATS inspection](hats_inspection.md) to examine stored fields, row counts, scalar values, filters, histograms, and sky coverage. Temporary calculations and selection syntax are described in [expressions and filters](expressions_and_filters.md). These helpers complement the writer's structural checks; scientific validation and dataset-specific product checks remain the dataset's responsibility.
+Use [Inspect a HATS dataset](hats_inspection.md) to examine columns and metadata, row counts, missing-value rates, value counts, histograms, and sky coverage. For analyses that accept calculated columns or row selections, see [Define column expressions and row filters](expressions_and_filters.md). These helpers complement the writer's structural checks; scientific validation and dataset-specific product checks remain the dataset's responsibility.

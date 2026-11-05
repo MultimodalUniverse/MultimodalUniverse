@@ -1,20 +1,32 @@
-name: Shared HATS ingestion
+name: Shared HATS tools
 
 on:
   push:
     branches: [main]
     paths:
       - "mmu/hats_import.py"
+      - "mmu/expressions_and_filters.py"
+      - "mmu/hats_inspection.py"
       - "tests/test_hats_import.py"
+      - "tests/test_expressions_and_filters.py"
+      - "tests/test_hats_inspection.py"
+      - "tests/conftest.py"
       - "pyproject.toml"
+      - "requirements.txt"
       - "hats-requirements.txt"
       - ".github/workflows/hats_test.yml"
   pull_request:
     branches: [main]
     paths:
       - "mmu/hats_import.py"
+      - "mmu/expressions_and_filters.py"
+      - "mmu/hats_inspection.py"
       - "tests/test_hats_import.py"
+      - "tests/test_expressions_and_filters.py"
+      - "tests/test_hats_inspection.py"
+      - "tests/conftest.py"
       - "pyproject.toml"
+      - "requirements.txt"
       - "hats-requirements.txt"
       - ".github/workflows/hats_test.yml"
 
@@ -29,6 +41,7 @@ jobs:
       OMP_NUM_THREADS: "1"
       OPENBLAS_NUM_THREADS: "1"
       MKL_NUM_THREADS: "1"
+      MPLBACKEND: Agg
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,4 +53,4 @@ jobs:
             hats-requirements.txt
             pyproject.toml
       - run: python -m pip install '.[hats]' pytest
-      - run: python -m pytest tests/test_hats_import.py -q
+      - run: python -m pytest tests/test_hats_import.py tests/test_expressions_and_filters.py tests/test_hats_inspection.py -q

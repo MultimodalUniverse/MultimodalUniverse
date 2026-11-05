@@ -17,32 +17,6 @@ from mmu import hats_import as h
 
 
 @pytest.fixture
-def table():
-    schema = pa.schema([
-        pa.field("ra", pa.float64()),
-        pa.field("dec", pa.float64()),
-        pa.field("sequence", pa.int64(), metadata={b"description": b"A test ordinal, not an object identifier."}),
-        pa.field("reading", pa.float32(), metadata={b"unit": b"arbitrary"}),
-        pa.field("payload", pa.struct([pa.field("samples", pa.large_list(pa.large_list(pa.float32())), metadata={b"shape": b"variable"}), pa.field("valid", pa.list_(pa.bool_()))]), metadata={b"description": b"Dataset-neutral nested values."}),
-    ], metadata={b"source": b"synthetic"})
-    count = 24
-    return pa.Table.from_pylist([
-        {"ra": 45.0 + (index % 4 - 1.5) * 0.0005, "dec": (index % 3 - 1) * 0.0005, "sequence": index, "reading": None if index % 5 == 0 else float(index), "payload": None if index % 4 == 0 else {"samples": [[float(index), None], [], [1.0]], "valid": [True, False]}}
-        for index in range(count)
-    ], schema=schema)
-
-
-@pytest.fixture
-def inputs(tmp_path, table):
-    source = tmp_path / "inputs"
-    source.mkdir()
-    pq.write_table(table.slice(0, 12), source / "a.parquet")
-    (source / "nested").mkdir()
-    pq.write_table(table.slice(12), source / "nested" / "b.parquet")
-    return source
-
-
-@pytest.fixture
 def fake_pipeline(monkeypatch):
     pipeline = Mock()
     monkeypatch.setattr(h, "_run_pipeline", pipeline)
@@ -77,6 +51,8 @@ def test_public_defaults_and_projection(table):
         assert defaults["lowest_healpix_order"].default == 4
         assert defaults["margin_threshold_arcsec"].default == 10.0
         assert defaults["debug"].default is False
+        assert defaults["compression"].default == "zstd"
+        assert defaults["compression_level"].default == 15
     defaults = inspect.signature(h.write_hats_from_parquet_dir).parameters
     assert defaults["chunksize"].default == 500_000
     assert defaults["resume"].default is False
@@ -148,6 +124,28 @@ def test_explicit_resume_rechecks_completed_output_without_repeating_pipeline(in
     assert h._validate_output.call_count == 2
 
 
+def test_parquet_kwargs_mutation_preserves_manifest_and_resume(inputs, tmp_path, fake_pipeline):
+    def add_sorting_columns(arguments, *args):
+        kwargs = arguments.catalog_args.write_table_kwargs
+        assert kwargs == {"compression": "gzip", "compression_level": 3}
+        kwargs["sorting_columns"] = [pq.SortingColumn(0)]
+
+    fake_pipeline.side_effect = add_sorting_columns
+    output = tmp_path / "output"
+    h.write_hats_from_parquet_dir(inputs, output, "sample", compression="GZIP", compression_level=3, retain_checkpoints=True)
+    manifest_path = workspace(output) / h._MANIFEST
+    before = manifest_path.read_bytes()
+    layout = json.loads(before)["layout"]
+    assert layout == {"pixel_threshold": 100_000, "lowest_healpix_order": 4, "margin_threshold_arcsec": 10.0, "chunksize": 500_000, "compression": "gzip", "compression_level": 3}
+    assert fake_pipeline.call_args.args[0].catalog_args.write_table_kwargs["sorting_columns"]
+    h.write_hats_from_parquet_dir(inputs, output, "sample", compression="gZiP", compression_level=3, resume=True, retain_checkpoints=True, n_workers=2, debug=True)
+    assert fake_pipeline.call_count == 1
+    assert h._validate_output.call_count == 2
+    assert manifest_path.read_bytes() == before
+    h.cleanup_hats_ingest_workspace(output, "sample")
+    assert not workspace(output).exists()
+
+
 def test_resume_requires_existing_state(inputs, tmp_path, fake_pipeline):
     output = tmp_path / "output"
     with pytest.raises(ValueError, match="matching owned"):
@@ -155,7 +153,7 @@ def test_resume_requires_existing_state(inputs, tmp_path, fake_pipeline):
     fake_pipeline.assert_not_called()
 
 
-@pytest.mark.parametrize("change", ["chunksize", "pixel_threshold", "lowest_healpix_order", "margin_threshold_arcsec", "input", "added", "schema", "versions"])
+@pytest.mark.parametrize("change", ["chunksize", "pixel_threshold", "lowest_healpix_order", "margin_threshold_arcsec", "compression", "compression_level", "input", "added", "schema", "versions"])
 def test_resume_rejects_changed_identity_without_deleting_state(inputs, table, tmp_path, fake_pipeline, change):
     output = tmp_path / "output"
     h.write_hats_from_parquet_dir(inputs, output, "sample", retain_checkpoints=True)
@@ -166,6 +164,10 @@ def test_resume_rejects_changed_identity_without_deleting_state(inputs, table, t
         kwargs[change] = 3
     elif change == "margin_threshold_arcsec":
         kwargs[change] = 20.0
+    elif change == "compression":
+        kwargs.update(compression="snappy", compression_level=None)
+    elif change == "compression_level":
+        kwargs[change] = 3
     elif change == "input":
         path = inputs / "a.parquet"
         stat = path.stat()
@@ -419,6 +421,33 @@ def test_invalid_options(inputs, tmp_path, fake_pipeline, kwargs):
     fake_pipeline.assert_not_called()
 
 
+@pytest.mark.parametrize("options", [{"compression": "unknown"}, {"compression": None}, {"compression_level": True}, {"compression_level": 1.5}, {"compression_level": 1000000}, {"compression": "none", "compression_level": 1}, {"compression": "snappy", "compression_level": 1}])
+def test_invalid_compression_is_rejected_before_ingestion(options, table, inputs, tmp_path, fake_pipeline):
+    for writer, first in [(h.write_hats, [table]), (h.write_hats_from_parquet_dir, inputs)]:
+        with pytest.raises(ValueError):
+            writer(first, tmp_path / "output", "sample", **options)
+    fake_pipeline.assert_not_called()
+    assert not (tmp_path / "output").exists()
+
+
+def test_compression_reaches_primary_margin_and_manifest(inputs, tmp_path, fake_pipeline):
+    output = tmp_path / "output"
+    h.write_hats_from_parquet_dir(inputs, output, "sample", compression="GZIP", compression_level=3, retain_checkpoints=True)
+    args = fake_pipeline.call_args.args[0]
+    assert args.catalog_args.write_table_kwargs == {"compression": "gzip", "compression_level": 3}
+    manifest = json.loads((workspace(output) / h._MANIFEST).read_text())
+    assert manifest["layout"]["compression"] == "gzip"
+    assert manifest["layout"]["compression_level"] == 3
+    assert manifest["format_version"] == 1
+
+
+def test_unavailable_codec_is_rejected(monkeypatch):
+    codec = Mock(is_available=Mock(return_value=False))
+    monkeypatch.setattr(h.pa, "Codec", codec)
+    with pytest.raises(ValueError, match="unavailable"):
+        h.validate_parquet_compression("zstd", 15)
+
+
 def test_in_memory_fresh_only_and_schema_checks(table, tmp_path, fake_pipeline):
     h.write_hats([table], tmp_path / "output", "sample")
     for tables in ([], [table.slice(0, 0)], [table, table.drop(["reading"])]):
@@ -451,6 +480,18 @@ def test_shutdown_error_preserves_original_pipeline_error(monkeypatch, pipeline_
     else:
         h._run_pipeline(object(), None, 1, True)
         assert "checking output" in caplog.text
+
+
+def assert_catalog_codec(output, expected):
+    properties = h.CollectionProperties.read_from_dir(output / "sample")
+    for member in [properties.hats_primary_table_url, *properties.all_margins]:
+        paths = list(h.read_hats(output / "sample" / member).get_pixel_paths())
+        assert paths
+        for path in paths:
+            footer = pq.read_metadata(str(path))
+            for group in range(footer.num_row_groups):
+                for column in range(footer.row_group(group).num_columns):
+                    assert footer.row_group(group).column(column).compression == expected
 
 
 def read_primary(output, name="sample"):
@@ -493,13 +534,20 @@ def test_real_streaming_roundtrip_and_retained_resume(inputs, table, tmp_path, m
 
 def test_real_in_memory_roundtrip(table, tmp_path):
     output = tmp_path / "output"
-    h.write_hats([table], output, "sample", debug=True)
+    h.write_hats([table], output, "sample", debug=True, compression="none", compression_level=None)
     actual = read_primary(output).select(table.column_names)
     assert actual.to_pylist() == table.to_pylist()
     assert actual.schema.equals(table.schema, check_metadata=False)
     assert actual.schema.field("sequence").metadata == table.schema.field("sequence").metadata
     assert actual.schema.field("payload").type.field("samples").metadata == table.schema.field("payload").type.field("samples").metadata
     assert not workspace(output).exists()
+    assert_catalog_codec(output, "UNCOMPRESSED")
+
+
+def test_real_streaming_compression(inputs, tmp_path):
+    output = tmp_path / "output"
+    h.write_hats_from_parquet_dir(inputs, output, "sample", compression="snappy", compression_level=None, debug=True)
+    assert_catalog_codec(output, "SNAPPY")
 
 
 def test_real_interrupted_ingestion_resumes(inputs, table, tmp_path, monkeypatch):

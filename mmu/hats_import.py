@@ -139,7 +139,35 @@ def _paths(output_path, catalog_name, ingest_scratch_parent=None):
     return output, target, workspace, lock
 
 
-def _options(pixel_threshold, lowest_healpix_order, margin_threshold_arcsec, n_workers, debug, chunksize=None):
+def validate_parquet_compression(compression: str = "zstd", compression_level: int | None = 15) -> dict:
+    """Validate compression settings and return normalized Parquet keyword arguments."""
+    if not isinstance(compression, str) or compression.lower() not in {"none", "snappy", "gzip", "brotli", "lz4", "zstd"}:
+        raise ValueError("compression must be one of: none, snappy, gzip, brotli, lz4, zstd.")
+    compression = compression.lower()
+    if compression != "none" and not pa.Codec.is_available(compression):
+        raise ValueError(f"Compression codec is unavailable: {compression}")
+    if compression_level is not None:
+        if type(compression_level) is not int:
+            raise ValueError("compression_level must be an integer or null.")
+        if compression == "none" or not pa.Codec.supports_compression_level(compression):
+            raise ValueError(f"compression_level must be null for {compression} compression.")
+        if not pa.Codec.minimum_compression_level(compression) <= compression_level <= pa.Codec.maximum_compression_level(compression):
+            raise ValueError(f"compression_level is outside the supported range for {compression}: {compression_level}")
+    return {"compression": compression, "compression_level": compression_level}
+
+
+def _options(
+    *,
+    pixel_threshold,
+    lowest_healpix_order,
+    margin_threshold_arcsec,
+    compression,
+    compression_level,
+    n_workers,
+    debug,
+    chunksize=None,
+):
+    """Validate common ingestion settings and return the canonical layout used for checkpoints."""
     for name, value in (("pixel_threshold", pixel_threshold), ("n_workers", n_workers)):
         if type(value) is not int or value <= 0:
             raise ValueError(f"{name} must be a positive integer.")
@@ -149,7 +177,13 @@ def _options(pixel_threshold, lowest_healpix_order, margin_threshold_arcsec, n_w
         raise ValueError("margin_threshold_arcsec must be finite and positive.")
     if type(debug) is not bool:
         raise ValueError("debug must be a boolean.")
-    return {"pixel_threshold": pixel_threshold, "lowest_healpix_order": lowest_healpix_order, "margin_threshold_arcsec": float(margin_threshold_arcsec), "chunksize": chunksize}
+    return {
+        "pixel_threshold": pixel_threshold,
+        "lowest_healpix_order": lowest_healpix_order,
+        "margin_threshold_arcsec": float(margin_threshold_arcsec),
+        "chunksize": chunksize,
+        **validate_parquet_compression(compression, compression_level),
+    }
 
 
 def _parquet_files(root):
@@ -400,7 +434,9 @@ def _ingest(reader, input_files, schema, rows, output_path, catalog_name, option
         _prepare_workspace(target, workspace, manifest, resume)
         LOGGER.info("Ingesting %d prepared input(s), %d rows into %s; workers=%d, chunksize=%s", len(input_files), rows, target, n_workers, options["chunksize"])
         if not (workspace / _COMPLETED).exists():
-            arguments = CollectionArguments(output_artifact_name=catalog_name, output_path=str(output), tmp_dir=str(workspace), delete_intermediate_parquet_files=False, delete_resume_log_files=False).catalog(input_file_list=input_files, file_reader=reader, ra_column="ra", dec_column="dec", pixel_threshold=options["pixel_threshold"], lowest_healpix_order=options["lowest_healpix_order"]).add_margin(margin_threshold=options["margin_threshold_arcsec"], is_default=True)
+            # Native ingestion mutates its Parquet kwargs; keep checkpoint settings separate.
+            write_options = {key: options[key] for key in ("compression", "compression_level")}
+            arguments = CollectionArguments(output_artifact_name=catalog_name, output_path=str(output), tmp_dir=str(workspace), write_table_kwargs=write_options, delete_intermediate_parquet_files=False, delete_resume_log_files=False).catalog(input_file_list=input_files, file_reader=reader, ra_column="ra", dec_column="dec", pixel_threshold=options["pixel_threshold"], lowest_healpix_order=options["lowest_healpix_order"]).add_margin(margin_threshold=options["margin_threshold_arcsec"], is_default=True)
             _run_pipeline(arguments, client, n_workers, debug)
         _validate_output(target, schema, rows)
         if source is not None:
@@ -416,16 +452,31 @@ def _ingest(reader, input_files, schema, rows, output_path, catalog_name, option
         return os.path.join(os.fspath(output_path), catalog_name, catalog_name)
 
 
-def write_hats(tables: list[pa.Table], output_path: str, catalog_name: str, *, pixel_threshold: int = 100_000, lowest_healpix_order: int = 4, margin_threshold_arcsec: float = 10.0, n_workers: int = 32, debug: bool = False, client: Client | None = None) -> str:
+def write_hats(
+    tables: list[pa.Table],
+    output_path: str,
+    catalog_name: str,
+    *,
+    pixel_threshold: int = 100_000,
+    lowest_healpix_order: int = 4,
+    margin_threshold_arcsec: float = 10.0,
+    compression: str = "zstd",
+    compression_level: int | None = 15,
+    n_workers: int = 32,
+    debug: bool = False,
+    client: Client | None = None,
+) -> str:
     """Write a fresh HATS collection from prepared in-memory Arrow tables.
 
 Tables must share the same schema, with ``ra`` and ``dec`` as float64 columns. Other fields, including nested products and their field metadata, pass through without scientific interpretation. No object-ID column is required. The returned string is ``output_path/catalog_name/catalog_name``.
 
-``pixel_threshold`` limits rows per output partition; ``lowest_healpix_order`` is the coarsest order; ``margin_threshold_arcsec`` is the default margin width. ``n_workers`` controls a private Dask client; ``debug=True`` uses one in-process worker. A supplied ``client`` is reused and remains open.
+``pixel_threshold`` limits rows per output partition; ``lowest_healpix_order`` is the coarsest order; ``margin_threshold_arcsec`` is the default margin width. ``compression`` and ``compression_level`` apply to primary and margin Parquet files, defaulting to ZSTD level 15. Use ``compression_level=None`` for codecs without levels or for a codec's own default level; settings are validated before ingestion.
+
+``n_workers`` controls a private Dask client; ``debug=True`` uses one in-process worker. A supplied ``client`` is reused and remains open.
 
 This interface does not support resume or serialize inputs to disk. A nonempty target or workspace is refused. Failed output and workspace are preserved for investigation; use a fresh destination for another in-memory build. Large or resumable builds should prepare durable Parquet shards and use ``write_hats_from_parquet_dir``.
     """
-    options = _options(pixel_threshold, lowest_healpix_order, margin_threshold_arcsec, n_workers, debug)
+    options = _options(pixel_threshold=pixel_threshold, lowest_healpix_order=lowest_healpix_order, margin_threshold_arcsec=margin_threshold_arcsec, compression=compression, compression_level=compression_level, n_workers=n_workers, debug=debug)
     if not tables or not all(isinstance(table, pa.Table) for table in tables):
         raise ValueError("tables must contain prepared Arrow tables.")
     schema = tables[0].schema
@@ -438,12 +489,31 @@ This interface does not support resume or serialize inputs to disk. A nonempty t
     return _ingest(ArrowTableReader(tables), [str(index) for index in range(len(tables))], schema, rows, output_path, catalog_name, options, n_workers, debug, client, inventory=[{"table": index, "rows": table.num_rows} for index, table in enumerate(tables)])
 
 
-def write_hats_from_parquet_dir(parquet_dir: str, output_path: str, catalog_name: str, *, pixel_threshold: int = 100_000, lowest_healpix_order: int = 4, margin_threshold_arcsec: float = 10.0, chunksize: int = 500_000, n_workers: int = 32, debug: bool = False, client: Client | None = None, resume: bool = False, ingest_scratch_parent: str | None = None, retain_checkpoints: bool = False) -> str:
+def write_hats_from_parquet_dir(
+    parquet_dir: str,
+    output_path: str,
+    catalog_name: str,
+    *,
+    pixel_threshold: int = 100_000,
+    lowest_healpix_order: int = 4,
+    margin_threshold_arcsec: float = 10.0,
+    compression: str = "zstd",
+    compression_level: int | None = 15,
+    chunksize: int = 500_000,
+    n_workers: int = 32,
+    debug: bool = False,
+    client: Client | None = None,
+    resume: bool = False,
+    ingest_scratch_parent: str | None = None,
+    retain_checkpoints: bool = False,
+) -> str:
     """Write a HATS collection from immutable Parquet shards with explicit guarded resume.
 
 ``parquet_dir`` is a local dataset-owned directory, recursively inspected without following symlinks, within seven levels and 120 seconds. Files must share the same Arrow schema including metadata and supply float64 ``ra`` and ``dec`` columns. The native reader streams up to ``chunksize`` rows per batch; reducers may still hold a complete output partition. No scientific product or object-ID requirements are imposed.
 
-``output_path`` contains the collection named ``catalog_name``; return its inner catalog path. Partition, margin, worker, debug, and client arguments have the same meanings as in ``write_hats``. The shared output root may already contain other catalogs.
+``output_path`` contains the collection named ``catalog_name``; return its inner catalog path. Partition, margin, and compression arguments have the same meanings as in ``write_hats``. ``compression`` and ``compression_level`` apply to primary and margin Parquet files, defaulting to ZSTD level 15. They do not rewrite source shards and must match the retained manifest on resume; use ``compression_level=None`` for codecs without levels or for a codec's own default level. The shared output root may already contain other catalogs.
+
+``n_workers``, ``debug``, and ``client`` have the same meanings as in ``write_hats``; a supplied client remains open.
 
 ``resume=False`` requires absent or empty target/workspace directories. ``resume=True`` requires an existing matching owned workspace; it does not start a fresh build. Input paths, sizes, timestamps, schemas, versions, and layout settings must match; worker count and debug mode may change. Inputs must remain immutable because metadata identity is not a full content checksum.
 
@@ -454,7 +524,7 @@ def write_hats_from_parquet_dir(parquet_dir: str, output_path: str, catalog_name
             raise ValueError(f"{name} must be a boolean.")
     if type(chunksize) is not int or chunksize <= 0:
         raise ValueError("chunksize must be a positive integer.")
-    options = _options(pixel_threshold, lowest_healpix_order, margin_threshold_arcsec, n_workers, debug, chunksize)
+    options = _options(pixel_threshold=pixel_threshold, lowest_healpix_order=lowest_healpix_order, margin_threshold_arcsec=margin_threshold_arcsec, compression=compression, compression_level=compression_level, chunksize=chunksize, n_workers=n_workers, debug=debug)
     source = _local_path(parquet_dir, "parquet_dir")
     if not source.is_dir():
         raise FileNotFoundError(f"Parquet input directory does not exist: {source}")
