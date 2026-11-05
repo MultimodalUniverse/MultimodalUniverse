@@ -6,6 +6,8 @@ We recommend reading the [design documentation](https://github.com/MultiModalUni
 
 And please take a moment to read this doc **before submitting a pull request**.
 
+For datasets writing HATS collections, reuse the shared ingestion API described in [shared HATS ingestion](docs/hats_integration.md). The guide covers prepared-input requirements, metadata preservation, missing products, examples, resume, and cleanup responsibilities. Keep scientific preparation, selections, and dataset-specific checks in the dataset builder.
+
 # Where do I go from here?
 
 If you have a question, roadmap suggestion, or an idea for the MultiModalUniverse please create a [GitHub discussion](https://github.com/MultiModalUniverse/MultiModalUniverse/discussions). If you've found a bug, please [submit an issue](https://github.com/MultiModalUniverse/MultiModalUniverse/issues). If you want to add a dataset, you can read about preset data formats in the [design documentation](https://github.com/MultiModalUniverse/MultiModalUniverse/blob/main/DESIGN.md) - the process remains the same as described in this document.

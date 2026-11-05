@@ -1,0 +1,43 @@
+name: Shared HATS ingestion
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mmu/hats_import.py"
+      - "tests/test_hats_import.py"
+      - "pyproject.toml"
+      - "hats-requirements.txt"
+      - ".github/workflows/hats_test.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "mmu/hats_import.py"
+      - "tests/test_hats_import.py"
+      - "pyproject.toml"
+      - "hats-requirements.txt"
+      - ".github/workflows/hats_test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  hats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            hats-requirements.txt
+            pyproject.toml
+      - run: python -m pip install '.[hats]' pytest
+      - run: python -m pytest tests/test_hats_import.py -q
