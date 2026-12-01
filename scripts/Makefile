@@ -67,6 +67,16 @@ $(MMU_ROOT)/jwst:
 	cd ..
 jwst: $(MMU_ROOT)/jwst
 
+# JADES DR5 uses prepared Parquet and the shared HATS writer.
+.PHONY: jades_jwst
+JADES_MANIFEST ?= scripts/jades/dr5_manifest.json
+jades_jwst:
+	@test -n "$(JADES_RAW)" && test -n "$(JADES_SCRATCH)" && test -n "$(JADES_HATS_OUT)" || \
+		{ echo "Set JADES_RAW, JADES_SCRATCH and JADES_HATS_OUT" >&2; exit 2; }
+	cd .. && python -m scripts.jades.build_parent_sample_hats \
+		--manifest "$(JADES_MANIFEST)" --raw-root "$(JADES_RAW)" \
+		--scratch-dir "$(JADES_SCRATCH)" --output-root "$(JADES_HATS_OUT)"
+
 # Create the parent sample for GZ10 classification data
 $(MMU_ROOT)/gz10:
 	cd gz10; \

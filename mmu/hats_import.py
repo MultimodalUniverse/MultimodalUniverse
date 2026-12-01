@@ -316,16 +316,28 @@ def _prepare_workspace(target, workspace, manifest, resume):
         LOGGER.info("Created ingestion workspace %s", workspace)
 
 
-def _run_pipeline(arguments, client, n_workers, debug):
+def _run_pipeline(arguments, client, n_workers, debug, *, sparse_mapping=False):
     pipeline_error = None
     completed = False
     try:
         with _client_ctx(client, n_workers, debug) as active:
+            mapper = None
             try:
-                pipeline_with_client(arguments, active)
+                if sparse_mapping:
+                    from mmu._hats_mapping import SparseMappingClient
+
+                    mapper = SparseMappingClient(active)
+                pipeline_with_client(arguments, mapper if mapper is not None else active)
+                if mapper is not None:
+                    mapper.finish_mapping()
                 completed = True
             except BaseException as exc:
                 pipeline_error = exc
+                if mapper is not None:
+                    try:
+                        mapper.cancel_mapping()
+                    except Exception:
+                        LOGGER.warning("Could not cancel pending HATS mapping tasks", exc_info=True)
                 raise
     except BaseException as exc:
         if pipeline_error is not None:
@@ -436,8 +448,17 @@ def _ingest(reader, input_files, schema, rows, output_path, catalog_name, option
         if not (workspace / _COMPLETED).exists():
             # Native ingestion mutates its Parquet kwargs; keep checkpoint settings separate.
             write_options = {key: options[key] for key in ("compression", "compression_level")}
-            arguments = CollectionArguments(output_artifact_name=catalog_name, output_path=str(output), tmp_dir=str(workspace), write_table_kwargs=write_options, delete_intermediate_parquet_files=False, delete_resume_log_files=False).catalog(input_file_list=input_files, file_reader=reader, ra_column="ra", dec_column="dec", pixel_threshold=options["pixel_threshold"], lowest_healpix_order=options["lowest_healpix_order"]).add_margin(margin_threshold=options["margin_threshold_arcsec"], is_default=True)
-            _run_pipeline(arguments, client, n_workers, debug)
+            catalog_options = {}
+            if "highest_healpix_order" in options:
+                catalog_options["highest_healpix_order"] = options["highest_healpix_order"]
+            sparse_mapping = options.get("sparse_mapping", False)
+            if sparse_mapping:
+                catalog_options["expected_total_rows"] = rows
+            arguments = CollectionArguments(output_artifact_name=catalog_name, output_path=str(output), tmp_dir=str(workspace), write_table_kwargs=write_options, delete_intermediate_parquet_files=False, delete_resume_log_files=False).catalog(input_file_list=input_files, file_reader=reader, ra_column="ra", dec_column="dec", pixel_threshold=options["pixel_threshold"], lowest_healpix_order=options["lowest_healpix_order"], **catalog_options).add_margin(margin_threshold=options["margin_threshold_arcsec"], is_default=True)
+            if sparse_mapping:
+                _run_pipeline(arguments, client, n_workers, debug, sparse_mapping=True)
+            else:
+                _run_pipeline(arguments, client, n_workers, debug)
         _validate_output(target, schema, rows)
         if source is not None:
             _unchanged_inputs(source, inventory)
@@ -506,6 +527,8 @@ def write_hats_from_parquet_dir(
     resume: bool = False,
     ingest_scratch_parent: str | None = None,
     retain_checkpoints: bool = False,
+    highest_healpix_order: int | None = None,
+    sparse_mapping: bool = False,
 ) -> str:
     """Write a HATS collection from immutable Parquet shards with explicit guarded resume.
 
@@ -515,16 +538,27 @@ def write_hats_from_parquet_dir(
 
 ``n_workers``, ``debug``, and ``client`` have the same meanings as in ``write_hats``; a supplied client remains open.
 
+``highest_healpix_order`` optionally overrides the hats-import maximum partition order.
+``sparse_mapping=True`` bounds submissions and avoids dense per-file row-count histograms.
+Native binning and alignment still use dense histograms whose size grows by a factor
+of four per order. Both options are matched against the manifest on resume.
+
 ``resume=False`` requires absent or empty target/workspace directories. ``resume=True`` requires an existing matching owned workspace; it does not start a fresh build. Input paths, sizes, timestamps, schemas, versions, and layout settings must match; worker count and debug mode may change. Inputs must remain immutable because metadata identity is not a full content checksum.
 
 ``ingest_scratch_parent`` overrides the default ``output_path/_hats_ingest_scratch`` parent; the workspace is named ``hats_import_<catalog_name>``. Both inputs and workspace must use persistent storage for cross-job resume. Failures preserve them and the partial output. Successful validation removes only the managed workspace unless ``retain_checkpoints=True``; retained state can be released with ``cleanup_hats_ingest_workspace`` after caller checks succeed.
     """
-    for name, value in (("resume", resume), ("retain_checkpoints", retain_checkpoints)):
+    for name, value in (("resume", resume), ("retain_checkpoints", retain_checkpoints), ("sparse_mapping", sparse_mapping)):
         if type(value) is not bool:
             raise ValueError(f"{name} must be a boolean.")
     if type(chunksize) is not int or chunksize <= 0:
         raise ValueError("chunksize must be a positive integer.")
     options = _options(pixel_threshold=pixel_threshold, lowest_healpix_order=lowest_healpix_order, margin_threshold_arcsec=margin_threshold_arcsec, compression=compression, compression_level=compression_level, chunksize=chunksize, n_workers=n_workers, debug=debug)
+    if highest_healpix_order is not None:
+        if type(highest_healpix_order) is not int or not lowest_healpix_order <= highest_healpix_order <= 29:
+            raise ValueError("highest_healpix_order must be between lowest_healpix_order and 29.")
+        options["highest_healpix_order"] = highest_healpix_order
+    if sparse_mapping:
+        options["sparse_mapping"] = True
     source = _local_path(parquet_dir, "parquet_dir")
     if not source.is_dir():
         raise FileNotFoundError(f"Parquet input directory does not exist: {source}")
