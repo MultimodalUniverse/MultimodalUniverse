@@ -1,0 +1,778 @@
+{
+  "release": "JADES_DR5",
+  "catalogs": [
+    {
+      "field": "GOODS-S",
+      "path": "catalogs/GOODS-S.fits"
+    },
+    {
+      "field": "GOODS-N",
+      "path": "catalogs/GOODS-N.fits"
+    }
+  ],
+  "mosaics": [
+    {
+      "field": "GOODS-S",
+      "band": "F070W",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f070w_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F090W",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f090w_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F115W",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f115w_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F150W",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f150w_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F162M",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f162m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F182M",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f182m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F200W",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f200w_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F210M",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f210m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F250M",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f250m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F277W",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f277w_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F300M",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f300m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F335M",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f335m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F356W",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f356w_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F410M",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f410m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F430M",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f430m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F444W",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f444w_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F460M",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f460m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F480M",
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f480m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F070W",
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f070w_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F090W",
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f090w_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F115W",
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f115w_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F150W",
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f150w_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F162M",
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f162m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F182M",
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f182m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F200W",
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f200w_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F210M",
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f210m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F277W",
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f277w_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F300M",
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f300m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F335M",
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f335m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F356W",
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f356w_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F410M",
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f410m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F430M",
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f430m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F444W",
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f444w_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F460M",
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f460m_v5.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F1280W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodsn_medium_f1280w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-N",
+      "band": "F770W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodsn_medium_f770w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F770W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_deep_f770w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F1280W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-1_f1280w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F1500W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-1_f1500w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F1280W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-2_f1280w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F1500W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-2_f1500w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F770W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-2_f770w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F1280W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-3_f1280w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F1500W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-3_f1500w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F770W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-3_f770w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F1280W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-4_f1280w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F1500W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-4_f1500w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F770W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-4_f770w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F1280W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-5_f1280w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F1500W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-5_f1500w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F770W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-5_f770w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    },
+    {
+      "field": "GOODS-S",
+      "band": "F1500W",
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-6_f1500w_v1.0_drz.fits",
+      "sci_hdu": "SCI",
+      "uncertainty_hdu": "ERR",
+      "uncertainty_kind": "sigma",
+      "unit": "MJy/sr"
+    }
+  ],
+  "files": [
+    {
+      "path": "catalogs/GOODS-S.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/catalogs/hlsp_jades_jwst_nircam_goods-s_photometry_v5.0_catalog.fits",
+      "size": 6174754560
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f070w_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f070w_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f090w_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f090w_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f115w_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f115w_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f150w_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f150w_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f162m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f162m_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f182m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f182m_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f200w_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f200w_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f210m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f210m_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f250m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f250m_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f277w_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f277w_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f300m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f300m_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f335m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f335m_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f356w_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f356w_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f410m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f410m_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f430m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f430m_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f444w_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f444w_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f460m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f460m_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "mosaics/GOODS-S/hlsp_jades_jwst_nircam_goods-s_f480m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-S/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-s_f480m_v5.0_drz.fits",
+      "size": 38667651840
+    },
+    {
+      "path": "catalogs/GOODS-N.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/catalogs/hlsp_jades_jwst_nircam_goods-n_photometry_v5.0_catalog.fits",
+      "size": 3116517120
+    },
+    {
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f070w_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-n_f070w_v5.0_drz.fits",
+      "size": 24408763200
+    },
+    {
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f090w_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-n_f090w_v5.0_drz.fits",
+      "size": 24408766080
+    },
+    {
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f115w_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-n_f115w_v5.0_drz.fits",
+      "size": 24408763200
+    },
+    {
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f150w_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-n_f150w_v5.0_drz.fits",
+      "size": 24408763200
+    },
+    {
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f162m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-n_f162m_v5.0_drz.fits",
+      "size": 24408763200
+    },
+    {
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f182m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-n_f182m_v5.0_drz.fits",
+      "size": 24408763200
+    },
+    {
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f200w_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-n_f200w_v5.0_drz.fits",
+      "size": 24408763200
+    },
+    {
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f210m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-n_f210m_v5.0_drz.fits",
+      "size": 24408763200
+    },
+    {
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f277w_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-n_f277w_v5.0_drz.fits",
+      "size": 24408763200
+    },
+    {
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f300m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-n_f300m_v5.0_drz.fits",
+      "size": 24408763200
+    },
+    {
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f335m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-n_f335m_v5.0_drz.fits",
+      "size": 24408763200
+    },
+    {
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f356w_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-n_f356w_v5.0_drz.fits",
+      "size": 24408763200
+    },
+    {
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f410m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-n_f410m_v5.0_drz.fits",
+      "size": 24408763200
+    },
+    {
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f430m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-n_f430m_v5.0_drz.fits",
+      "size": 24408763200
+    },
+    {
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f444w_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-n_f444w_v5.0_drz.fits",
+      "size": 24408763200
+    },
+    {
+      "path": "mosaics/GOODS-N/hlsp_jades_jwst_nircam_goods-n_f460m_v5.0_drz.fits",
+      "url": "http://slate.ucsc.edu/~brant/jades-dr5/GOODS-N/hlsp/images/mosaics/hlsp_jades_jwst_nircam_goods-n_f460m_v5.0_drz.fits",
+      "size": 24408763200
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodsn_medium_f1280w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodsn_medium_f1280w_v1.0_drz.fits",
+      "sha256": "1d49fdfe4afe17c46f9855547494e1f73168af648dadb8eda8be9118598771e5",
+      "size": 471792960
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodsn_medium_f770w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodsn_medium_f770w_v1.0_drz.fits",
+      "sha256": "3069c665f5afb99165f19ce080ea77880a5a1ecdeb78542f92ff2ebf3ebfd856",
+      "size": 471792960
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_deep_f770w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodss_deep_f770w_v1.0_drz.fits",
+      "sha256": "2b5cd4f8504a86215a30b910e998dfa56241237c6df8b26af3bbb7056cbefbd3",
+      "size": 487532160
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-1_f1280w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodss_medium-1_f1280w_v1.0_drz.fits",
+      "sha256": "d8ca776814b4fe24599d64b6aed24f94f255cf7774bd7ac729191d8b97a44bc5",
+      "size": 585028800
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-1_f1500w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodss_medium-1_f1500w_v1.0_drz.fits",
+      "sha256": "ae56ba54b71830974ee3c666dcf860e38abeeab9ed890908e09de1343ab39cce",
+      "size": 585028800
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-2_f1280w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodss_medium-2_f1280w_v1.0_drz.fits",
+      "sha256": "6d3114798876f39e14a51b4153e671c5ef74330e8905e079a3ae2048ed9acfdb",
+      "size": 161012160
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-2_f1500w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodss_medium-2_f1500w_v1.0_drz.fits",
+      "sha256": "9833e61d7e55932cb3ee5ccfcf5b3d151e2c406989ffe18d599db61eb7e46e05",
+      "size": 161012160
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-2_f770w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodss_medium-2_f770w_v1.0_drz.fits",
+      "sha256": "e2ed2cdb82484f4a187fcbed7a76ba2c743d2aa929f9e0793a088be8aa032b23",
+      "size": 161012160
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-3_f1280w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodss_medium-3_f1280w_v1.0_drz.fits",
+      "sha256": "89d9e43df2cd774988190b751dba27a8b97c589c6bcbdc23cdc51ca9187acb18",
+      "size": 91388160
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-3_f1500w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodss_medium-3_f1500w_v1.0_drz.fits",
+      "sha256": "7fb5b99bf558b7aef06fa49ef577ac082d0f832c347c113fa901b90c0f0d6502",
+      "size": 91388160
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-3_f770w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodss_medium-3_f770w_v1.0_drz.fits",
+      "sha256": "d64950a474085ca290274304386bc4afc1c5d2380c447cc6b4f2781ba0cd434a",
+      "size": 91388160
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-4_f1280w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodss_medium-4_f1280w_v1.0_drz.fits",
+      "sha256": "302444145a22068934bf155cd2fe673554174fdada2231e8299aceefb8d231a4",
+      "size": 93058560
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-4_f1500w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodss_medium-4_f1500w_v1.0_drz.fits",
+      "sha256": "9f590b22cd6cfaac4a2af65b92a2a625ae3ec58cb2a7c4adefb116a788653e6b",
+      "size": 93058560
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-4_f770w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodss_medium-4_f770w_v1.0_drz.fits",
+      "sha256": "f73a4644f22333c48061607bd617dca8412dc4c25ee061d0515e27aba32e42f0",
+      "size": 93058560
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-5_f1280w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodss_medium-5_f1280w_v1.0_drz.fits",
+      "sha256": "cc55e85290d0240309feeac2c8262d47ebda6ce1bd06b24290e379d5427a1292",
+      "size": 238440960
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-5_f1500w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodss_medium-5_f1500w_v1.0_drz.fits",
+      "sha256": "266cb50ef9c7a6d3e3f0e3bb0eda22eaea276e553d1669ecbda24e48b307ffad",
+      "size": 238440960
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-5_f770w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodss_medium-5_f770w_v1.0_drz.fits",
+      "sha256": "a1bdecb9848bfeff66bdaadc24f09781b8e9df6f43e86ae89fa8c687deff9d93",
+      "size": 238440960
+    },
+    {
+      "path": "mosaics/MIRI/hlsp_jades_jwst_miri_goodss_medium-6_f1500w_v1.0_drz.fits",
+      "url": "https://github.com/staceyalberts/JWST-JADES-MIRI-PARALLELS/releases/download/v1.0/hlsp_jades_jwst_miri_goodss_medium-6_f1500w_v1.0_drz.fits",
+      "sha256": "0717471123d7b2732d0069d6fe9f3ddfe1550b9b6594a8cc05a207762b7b59ed",
+      "size": 159644160
+    }
+  ],
+  "provenance": {
+    "nircam": "JADES DR5 NIRCam global mosaics, v5.0",
+    "miri": "JADES DR5 MIRI coordinated parallels, v1.0",
+    "uncertainty": "ERR is resampled per-pixel sigma; correlated noise requires separate treatment"
+  }
+}

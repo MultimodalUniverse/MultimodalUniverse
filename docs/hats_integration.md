@@ -102,6 +102,8 @@ catalog_path = write_hats_from_parquet_dir(
 
 Resume is available only for prepared Parquet inputs and requires an existing matching owned workspace. Keep input files and paths unchanged, and repeat the partition, margin, batch, and compression settings. Worker count and debug mode may change. See the full [resume compatibility requirements](hats_integration_reference.md#resume-compatibility).
 
+For large row-count-based Parquet ingests, `sparse_mapping=True` uses sparse per-file HEALPix counts and submits at most 16 pending mapping tasks. A client-side check of the first checkpoint verifies that client and workers see the same storage. An explicit `highest_healpix_order` controls the maximum partition order. Both options are matched on resume. Native binning and alignment still use dense full-sky histograms, so estimate their memory and measure the occupancy at the candidate orders before building. [JADES cluster runbook](../scripts/jades/CLUSTER.md)
+
 Both input shards and ingestion state must remain accessible at the same paths across jobs. Use persistent storage for cross-job resume. Do not delete prepared shards in a `finally` block after failure. The shared writer does not understand or search for dataset extraction manifests.
 
 ## Run checks and release retained checkpoints
