@@ -1,0 +1,13 @@
+*.fits
+*.parquet
+*.parquet.tmp
+*.done
+*.part
+*.tar
+logs/
+stage0/
+stage1_parquet/
+hats_out/
+hats_tmp/
+.pytest_cache/
+__pycache__/
