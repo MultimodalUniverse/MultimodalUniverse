@@ -33,7 +33,7 @@ MANIFEST="$WORKDIR/stage0/pilot_tiles.csv" WORKDIR="$WORKDIR" REPO_DIR="$(pwd)" 
 WORKDIR="$WORKDIR" REPO_DIR="$(pwd)" COLLECTION_NAME=mmu_lotss_dr3_pilot \
   sbatch scripts/lotss_dr3/slurm/stage2_hats.sbatch
 
-# 4. Upload to Hugging Face (resumable multi-commit upload via huggingface-hub>=2.x)
+# 4. Upload to Hugging Face (ensure *.fits is tracked via LFS/Xet in .gitattributes so point_map.fits commits cleanly)
 .venv/bin/hf upload <org>/mmu_lotss_dr3 "$WORKDIR/hats_out/mmu_lotss_dr3" . --repo-type dataset
 ```
 
