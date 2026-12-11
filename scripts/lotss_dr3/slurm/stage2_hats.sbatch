@@ -22,7 +22,7 @@ mkdir -p "${WORKDIR}/hats_out" "${WORKDIR}/hats_tmp" logs
     --output-dir "${WORKDIR}/hats_out" \
     --collection-name "${COLLECTION_NAME}" \
     --catalog-name lotss_dr3 \
-    --pixel-threshold 750 \
+    --pixel-threshold 1500 \
     --lowest-order 4 \
     --highest-order 8 \
     --margin-threshold 10.0 \

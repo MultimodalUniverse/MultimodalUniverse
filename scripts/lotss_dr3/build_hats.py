@@ -18,7 +18,7 @@ def build_hats_collection(
     output_dir: Path,
     collection_name: str = "mmu_lotss_dr3",
     catalog_name: str = "lotss_dr3",
-    pixel_threshold: int = 750,
+    pixel_threshold: int = 1500,
     lowest_order: int = 4,
     highest_order: int = 8,
     margin_threshold: float = 10.0,
@@ -101,7 +101,7 @@ def main() -> None:
     parser.add_argument("--output-dir", type=Path, required=True, help="Parent directory for HATS output")
     parser.add_argument("--collection-name", default="mmu_lotss_dr3")
     parser.add_argument("--catalog-name", default="lotss_dr3")
-    parser.add_argument("--pixel-threshold", type=int, default=750, help="~50-64 MB/partition at ~75 KB/row")
+    parser.add_argument("--pixel-threshold", type=int, default=1500, help="~37-50 MiB/partition at ~52 KiB/row (~18.8k partitions)")
     parser.add_argument("--lowest-order", type=int, default=4)
     parser.add_argument("--highest-order", type=int, default=8)
     parser.add_argument("--margin-threshold", type=float, default=10.0)

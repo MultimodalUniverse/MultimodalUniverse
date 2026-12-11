@@ -10,7 +10,7 @@ Direct FITS-to-HATS pipeline for the **LOFAR Two-metre Sky Survey Data Release 3
   - `image`: high-res `6″` (`9″` for Dec < 10°), `1.5″/pix`, **`128×128`** (`3.2′×3.2′` FOV), `float32` Jy/beam.
   - `image_lowres`: low-res `20″`, `4.5″/pix`, **`64×64`** (`4.8′×4.8′` FOV), `float32` Jy/beam.
 - **Mask convention:** `True = usable` (finite, in-bounds pixel; unusable pixels are zero-filled in `flux`).
-- **Estimated size:** ~1.7 TB direct FITS download from `lofar-surveys.org` (streamed tile-by-tile into `$TMPDIR`) → **~0.70–0.74 TB** final HATS collection (extrapolated from the live 16-tile pilot at `~50 KiB/row` compressed).
+- **Final footprint:** ~1.7 TB direct FITS download from `lofar-surveys.org` (streamed tile-by-tile into `$TMPDIR`) → **706 GiB** final HATS collection (`680 GiB` primary across `18,849` partitions + `26 GiB` `10″` margin across `18,821` partitions; `~52 KiB/row` compressed). Hosted at [`UniverseTBD/mmu_lotss_dr3`](https://huggingface.co/datasets/UniverseTBD/mmu_lotss_dr3).
 
 ## Quickstart (Pilot → Full HPC Build)
 

@@ -7,7 +7,7 @@ We would like to contribute **LOFAR LoTSS-DR3** (Shimwell et al. 2026, DOI `10.1
 - **Multi-scale imagery:** Direct FITS cutouts from all 1,580 `NSIDE=16` HEALPix mosaics pairing:
   - `image`: `128×128` high-res (`6″` for Dec ≥ 10°, `9″` for Dec < 10°; `1.5″/pix`, `3.2′` FOV)
   - `image_lowres`: `64×64` low-res (`20″`; `4.5″/pix`, `4.8′` FOV)
-- **Footprint:** **~0.70–0.74 TB** final HATS collection (`lotss_dr3/` + `lotss_dr3_10arcs/` margin), extrapolated from our live 16-tile pilot ([`Smith42/mmu_lotss_dr3_pilot`](https://huggingface.co/datasets/Smith42/mmu_lotss_dr3_pilot), 294,181 sources, 14 GiB primary + 961 MiB margin = `~50 KiB/row`), avoiding the ~7.3 TB of 2D RMS tars by storing scalar `image.rms` (`Isl_rms * 1e-3`) and `image_lowres.rms` (sigma-clipped MAD).
+- **Footprint & live dataset:** **706 GiB** final HATS collection (`680 GiB` primary across `18,849` partitions + `26 GiB` `10″` margin across `18,821` partitions; `~52 KiB/row` compressed), already built, QC-verified (`median_compact_peak_ratio = 1.0061` across `9,906` strided sources), and uploaded to [`UniverseTBD/mmu_lotss_dr3`](https://huggingface.co/datasets/UniverseTBD/mmu_lotss_dr3) (pilot: [`Smith42/mmu_lotss_dr3_pilot`](https://huggingface.co/datasets/Smith42/mmu_lotss_dr3_pilot)). Storing scalar `image.rms` (`Isl_rms * 1e-3`) and `image_lowres.rms` (sigma-clipped MAD) avoids ~7.3 TB of 2D RMS tars.
 
 Before opening the PR under `scripts/lotss_dr3/`, could we align on three quick questions?
 
