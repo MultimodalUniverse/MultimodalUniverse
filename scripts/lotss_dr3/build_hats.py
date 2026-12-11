@@ -82,7 +82,10 @@ def build_hats_collection(
     if scheduler_address:
         client = Client(scheduler_address)
     else:
-        client = Client(n_workers=n_workers, threads_per_worker=1, dashboard_address=None)
+        client_kwargs = {"n_workers": n_workers, "threads_per_worker": 1, "dashboard_address": None}
+        if tmp_dir is not None:
+            client_kwargs["local_directory"] = str(tmp_dir)
+        client = Client(**client_kwargs)
 
     try:
         pipeline_with_client(args, client)
