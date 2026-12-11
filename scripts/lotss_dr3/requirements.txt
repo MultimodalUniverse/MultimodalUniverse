@@ -1,0 +1,10 @@
+# Requires Python >= 3.11 for hats-import>=0.12 and lsdb>=0.12.
+astropy>=6.0
+datasets>=4.0
+hats-import>=0.12
+lsdb>=0.12
+numpy>=1.26
+pyarrow>=16.0
+pytest>=8.0
+requests>=2.31
+tqdm>=4.66
