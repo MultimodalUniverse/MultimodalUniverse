@@ -67,7 +67,8 @@ def _processing_fn(args):
             image = []
             for band in _filters:
                 wcs = WCS(images[band]['image'].header)
-                x, y = wcs.all_world2pix(ra, dec, 1)
+                # Cutout2D takes 0-based pixel positions, so origin=0 (not the FITS 1)
+                x, y = wcs.all_world2pix(ra, dec, 0)
                 position = (x, y)
                 size = (_image_size, _image_size)
                 image.append(Cutout2D(images[band]['image'].data, position, size, wcs=wcs).data)
@@ -77,7 +78,8 @@ def _processing_fn(args):
             var = []
             for band in _filters:
                 wcs = WCS(images[band]['var'].header)
-                x, y = wcs.all_world2pix(ra, dec, 1)
+                # Cutout2D takes 0-based pixel positions, so origin=0 (not the FITS 1)
+                x, y = wcs.all_world2pix(ra, dec, 0)
                 position = (x, y)
                 size = (_image_size, _image_size)
                 var.append(Cutout2D(images[band]['var'].data, position, size, wcs=wcs).data)
@@ -86,7 +88,8 @@ def _processing_fn(args):
             mask = []
             for band in _filters:
                 wcs = WCS(images[band]['mask'].header)
-                x, y = wcs.all_world2pix(ra, dec, 1)
+                # Cutout2D takes 0-based pixel positions, so origin=0 (not the FITS 1)
+                x, y = wcs.all_world2pix(ra, dec, 0)
                 position = (x, y)
                 size = (_image_size, _image_size)
                 mask.append(Cutout2D(images[band]['mask'].data, position, size, wcs=wcs).data)
