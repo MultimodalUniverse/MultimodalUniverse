@@ -48,7 +48,7 @@ NEARBY_CATALOG_INFORMATION = [
 class CatalogSelector:
     def __init__(self, catalog: Table, cutout: Cutout2D):
         self.cutout = cutout
-        center_coordinates = cutout.wcs.wcs_pix2world(*cutout.input_position_cutout, 1)
+        center_coordinates = cutout.wcs.wcs_pix2world(*cutout.input_position_cutout, 0)
         self.center_coordinates = SkyCoord(
             ra=center_coordinates[0] * u.deg, dec=center_coordinates[1] * u.deg
         )
@@ -290,7 +290,8 @@ def _processing_fn(group: Table, legacysurvey_root_dir: str, group_filename: str
             # Create a cutout for each band
             ra, dec = obj['RA'], obj['DEC']
             wcs = WCS(images['image-g'].header)
-            x, y = wcs.all_world2pix(ra, dec, 1)
+            # Cutout2D takes 0-based pixel positions, so origin=0 (not the FITS 1)
+            x, y = wcs.all_world2pix(ra, dec, 0)
             position = (x, y)
             size = (_cutout_size, _cutout_size)
 
