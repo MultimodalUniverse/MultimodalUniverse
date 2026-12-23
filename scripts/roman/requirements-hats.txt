@@ -1,0 +1,6 @@
+-r ../../hats-requirements.txt
+lsdb>=0.9.2,<0.10
+pandas>=2.2,<3
+h5py>=3.10
+cdshealpix>=0.7
+requests>=2.31

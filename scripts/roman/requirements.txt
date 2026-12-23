@@ -1,0 +1,13 @@
+astroquery>=0.4.12
+roman_datamodels>=1.0
+asdf>=4
+gwcs>=0.24
+astropy>=7
+numpy>=1.26
+sep>=1.4
+requests>=2.31
+beautifulsoup4>=4.12
+h5py>=3.10
+cdshealpix>=0.7
+filelock>=3.13
+pyvo>=1.5
