@@ -16,7 +16,8 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # GCC 15 on ubuntu-26.04 defaults to C23, which breaks the fitsio and sherpa builds
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v7
