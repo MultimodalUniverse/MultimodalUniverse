@@ -1,6 +1,6 @@
 numpy==1.26.4 # Numpy 2.0 breaks a bunch of things
 healpy
-datasets
+datasets<3.6 # 3.6 breaks nested Sequence features (Chandra, JWST); 4.0 drops dataset scripts
 h5py 
 waiting
 
