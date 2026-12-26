@@ -9,7 +9,7 @@ python3 -c "
 try:
     from datasets import load_dataset
 
-    ds = load_dataset('lamost.py', name='dr10_v20_${CATALOG,,}', trust_remote_code=True, split='train').with_format('pytorch')
+    ds = load_dataset('lamost.py', name='dr10_v20_${CATALOG,,}', trust_remote_code=True, split='train').with_format('numpy')
 
     batch = ds[0]
 
