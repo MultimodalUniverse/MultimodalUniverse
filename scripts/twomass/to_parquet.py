@@ -12,6 +12,10 @@ from tqdm.contrib.concurrent import process_map
 from twomass import _mapping
 
 
+# "dec" is a copy of "decl" added in read_table, not a column in the 2MASS files
+_csv_columns = {k: v for k, v in _mapping.items() if k != "dec"}
+
+
 def ang2pix(nside, ra, dec):
     return hp.ang2pix(nside, ra, dec, lonlat=True, nest=True)
 
@@ -20,10 +24,12 @@ def read_table(filename, args):
     table = pcsv.read_csv(
         filename,
         read_options=pcsv.ReadOptions(
-            use_threads=True, column_names=list(_mapping.keys())
+            use_threads=True, column_names=list(_csv_columns.keys())
         ),
         parse_options=pcsv.ParseOptions(delimiter="|"),
-        convert_options=pcsv.ConvertOptions(column_types=_mapping, null_values=["\\N"]),
+        convert_options=pcsv.ConvertOptions(
+            column_types=_csv_columns, null_values=["\\N"]
+        ),
     )
     healpix = ang2pix(args.nside, table["ra"], table["decl"])
     table = table.append_column("healpix", [healpix])

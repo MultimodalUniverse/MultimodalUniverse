@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Stop at the first failing step, so a failure is not reported as a pass
+set -e
+
 echo ==========
 echo 2MASS TEST
 echo ==========
@@ -23,7 +26,8 @@ echo CONVERTING TO HDF5
 echo ==================
 
 # convert
-python3 to_hdf5.py --data_dir _2mass_pq --output_dir 2mass
+# write to ./psc, where twomass.py looks for the files
+python3 to_hdf5.py --data_dir _2mass_pq --output_dir .
 
 echo ==================
 echo TESTING HF LOADING

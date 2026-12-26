@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Stop at the first failing step, so a failure is not reported as a pass
+set -e
+
 echo =============
 echo AllWISE TEST
 echo =============
